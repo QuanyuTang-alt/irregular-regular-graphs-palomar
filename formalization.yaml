@@ -25,19 +25,22 @@ status:
   scope: Both the exact result and its additive-one consequence in the full stated degree range; not a formalization of every auxiliary estimate or discussion in the paper.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: [propext, Classical.choice, Quot.sound]
 automation:
   methods:
     - method: agent
       models: [Doubao]
       framework: Doubao
       tool_setup: Lean 4, Lake, and Mathlib on the maintainer's Mac
-  notes: Doubao produced the Lean implementation from the authors' informal proof at the maintainer's request. Time and cost were not tracked.
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib, and GitHub Actions
+  notes: Doubao (豆包) was the primary contributor to the Lean formalization, working from the authors' informal proof at Quanyu Tang's request. Codex assisted with statement review, proof-dependency checks, and verification revisions. Time and cost were not tracked.
 fidelity:
   divergences: No known statement differences. The local estimates replace the cited limit theorems by direct binomial bounds for the parameters used.
 review:
-  status: self-assessed
-  notes: Statement and proof-dependency checks were performed during development. No independent human code review is claimed.
+  status: agent-reviewed
+  notes: Codex checked both conclusions against Section 2 of arXiv v1 and traced the local probability and global correction inputs through the proof. The verification includes a separate transcription in terms of set cardinalities. No independent human review is recorded.
 alignment:
   namespace: CaoTangWu
   statements:

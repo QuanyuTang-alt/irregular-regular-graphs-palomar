@@ -7,7 +7,7 @@ import Lean
 open Lean
 
 private def isUnder (root path : System.FilePath) : Bool :=
-  (root.toString ++ "/").isPrefixOf path.toString
+  root.components.isPrefixOf path.components
 
 public def main (allowedPaths : List String) : IO Unit := do
   initSearchPath (← findSysroot)

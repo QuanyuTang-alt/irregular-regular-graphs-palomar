@@ -24,7 +24,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/formalization-metadata"
           "$RUNNER_TEMP/formalization-metadata/bin/pip" --disable-pip-version-check install 'check-jsonschema==0.40.0'
           "$RUNNER_TEMP/formalization-metadata/bin/check-jsonschema" \
-            --schemafile https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/formalization.schema.json \
+            --schemafile https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json \
             formalization.yaml
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
         with:
@@ -32,28 +32,9 @@ jobs:
           build: "false"
           use-mathlib-cache: "false"
           use-github-cache: "false"
-      - name: Fetch only the Mathlib dependencies of this project
-        shell: bash
-        run: |
-          set -eu
-          df -h .
-          modules=$(python3 - <<'PY'
-          import re
-          import subprocess
-          from pathlib import Path
-
-          files = subprocess.check_output(['git', 'ls-files', '-z', '--', '*.lean']).decode().split('\0')
-          imports = re.compile(r'^\s*(?:(?:public|meta)\s+)*import\s+(?:all\s+)?(Mathlib(?:\.[\w]+)+)', re.M)
-          modules = sorted({m for f in files if f for m in imports.findall(Path(f).read_text(encoding='utf-8'))})
-          if not modules:
-              raise SystemExit('No Mathlib imports found')
-          print(' '.join(modules))
-          PY
-          )
-          lake exe cache get $modules
-          df -h .
       - name: Build and audit the formalization
-        run: bash verification/check.sh
+        run: |
+          "$RUNNER_TEMP/formalization-metadata/bin/python" verification/check.py --fetch-cache --check-metadata
       - name: Set up the isolated Comparator runner
         run: |
           sudo apt-get update -qq

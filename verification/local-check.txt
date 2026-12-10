@@ -1,4 +1,6 @@
-Local acceptance on Apple Silicon macOS
+Historical local acceptance on Apple Silicon macOS
+Snapshot: 04cea99fcf6f32552a8a6c2c00681a3cb62a80a4
+For later snapshots, see the GitHub Actions run attached to the commit.
 Lean: leanprover/lean4:v4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a)
 Mathlib: 9d581dfff2e41de989072ea63abf3daf69311520
 

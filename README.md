@@ -2,7 +2,7 @@
 
 **Paper authors:** Tianyue Cao, Quanyu Tang, Hehui Wu.
 
-**Lean formalization:** Doubao (豆包), based on the authors’ original informal proof in [arXiv:2607.06465v1](https://arxiv.org/abs/2607.06465v1), at Quanyu Tang’s request. This repository does not include the original TeX and does not claim independent human review of the Lean code.
+**Lean formalization.** Doubao (豆包) was the primary contributor to the Lean formalization, working from the authors’ proof at Quanyu Tang’s request. Codex assisted with checking the statements and proof dependencies and improving verification. The source is [Cao, Tang and Wu, arXiv:2607.06465v1](https://arxiv.org/abs/2607.06465v1).
 
 ## Results
 
@@ -17,6 +17,10 @@ The local proof uses direct finite binomial estimates in place of the local limi
 
 ## Verification
 
-`Challenge.lean` is an independent statement module with two deliberate proof holes. `Solution.lean` proves the same statements and does not import the Challenge. The actual proofs are in `IrregularRegular/`, with the main assembly in `IrregularRegular/MainTheorems.lean`. `comparator.json` selects both declarations; `formalization.yaml` records provenance and scope.
+`Challenge.lean` states the two results with one deliberate proof hole each. The default `lake build` builds the proof library and `Solution.lean`, which exports both proved declarations. The main proof combines the uniform single-edge probability bound with the supply and correction argument. [Main theorems](IrregularRegular/MainTheorems.lean) · [Proof interface](Solution.lean)
 
-Install Lean via Elan, then run `lake exe cache get` followed by `bash verification/check.sh` from a Git checkout. This checks the repository layout, builds both interfaces, verifies the Challenge’s transitive import isolation, compiles an independent set-cardinality transcription of the two statements, and audits the proof dependencies against the three standard Lean axioms. To run the sandboxed comparison on Linux with bubblewrap installed, use `bash verification/comparator.sh`. GitHub Actions also validates `formalization.yaml` against the pinned upstream schema and runs the isolated Comparator with Lean, con-ron and NanoDa. For registration, see the [Palomar submission guide](https://palomar-registry.org/how-to-submit). The repository itself does not constitute a Palomar submission or editorial review.
+For a fresh Git checkout with Elan and Python 3 installed, run `python3 verification/check.py --fetch-cache` (on Windows, `python verification/check.py --fetch-cache`). The existing Bash entry point also accepts `--fetch-cache`. This downloads the Mathlib dependencies used by the project, builds the proofs, checks import isolation, and checks both results against a separate transcription of Theorem 2.1.
+
+The transcription uses one threshold for both conclusions. It assumes a finite vertex type, defines degrees and their frequencies by set cardinality, and writes out edge inclusion and all three conditions on the target. The axiom audit covers this transcription and both published proofs. Lean reports `propext`, `Classical.choice`, and `Quot.sound`. [Statement check](verification/StatementProbe.lean) · [Project metadata](formalization.yaml)
+
+GitHub Actions checks the metadata against the pinned v0.4 schema and the actual axiom report. It then runs the isolated Comparator with Lean, con-ron, and NanoDa. To repeat the kernel comparison on Linux with bubblewrap installed, run `bash verification/comparator.sh` after the build. [Verification workflow](.github/workflows/lean.yml) · [Palomar submission guide](https://palomar-registry.org/how-to-submit)

@@ -1,6 +1,6 @@
 name = "irregular-regular-graphs"
 version = "0.1.0"
-defaultTargets = ["IrregularRegular"]
+defaultTargets = ["IrregularRegular", "Solution"]
 
 [leanOptions]
 autoImplicit = false
