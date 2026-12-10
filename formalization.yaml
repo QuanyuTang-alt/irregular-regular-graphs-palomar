@@ -18,7 +18,7 @@ sources:
     authors: [Tianyue Cao, Quanyu Tang, Hehui Wu]
     id: "arXiv:2607.06465v1"
     location: https://arxiv.org/abs/2607.06465v1
-    type: preprint
+    type: paper
     relationship: formalizes
     note: Theorem 2.1 and its additive-one consequence. The Lean proof follows the original threshold and correction argument, using direct finite estimates for the necessary local masses.
 status:
