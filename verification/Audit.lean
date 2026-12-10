@@ -1,0 +1,55 @@
+module
+
+import IrregularRegular
+import Solution
+
+#print axioms IrregularRegular.degreeCount
+#print axioms IrregularRegular.Admissible
+#print axioms IrregularRegular.sum_mul_degreeCount
+#print axioms IrregularRegular.sum_degreeCount
+#print axioms IrregularRegular.even_weighted_degreeCount
+#print axioms IrregularRegular.degree_le_of_spanning
+#print axioms IrregularRegular.antiDiagonal_discrepancy
+#print axioms IrregularRegular.threshold_rectangle
+#print axioms IrregularRegular.exists_pairwise_candidates
+#print axioms IrregularRegular.eventually_pow_six_lt_sqrt
+#print axioms IrregularRegular.thresholdGraph_le
+#print axioms IrregularRegular.threshold_candidate_congr
+#print axioms IrregularRegular.exists_admissible
+#print axioms IrregularRegular.card_blockedBy_le
+#print axioms IrregularRegular.exists_vertex_disjoint_candidates
+#print axioms IrregularRegular.weighted_degree_bounded_difference
+#print axioms IrregularRegular.variance_count_le
+#print axioms IrregularRegular.card_dependentEdges_le
+#print axioms IrregularRegular.mem_dependentEdges_of_overlap
+#print axioms IrregularRegular.label_indep
+#print axioms IrregularRegular.label_marginal
+#print axioms IrregularRegular.measurableSet_candidateEvent
+#print axioms IrregularRegular.candidate_indep_of_disjoint
+#print axioms IrregularRegular.lower_tail_count_le
+#print axioms IrregularRegular.candidate_lower_tail
+#print axioms IrregularRegular.degreeCount_add_edge
+#print axioms IrregularRegular.degreeCount_delete_edge
+#print axioms IrregularRegular.integrated_binomial_mass
+#print axioms IrregularRegular.exists_avoiding_bad_events
+#print axioms IrregularRegular.hypergeometric_mode
+#print axioms IrregularRegular.fixed_label_binomial
+#print axioms IrregularRegular.uniform_hit_count
+#print axioms IrregularRegular.threshold_degree_uniform
+#print axioms IrregularRegular.expected_degreeCount
+#print axioms IrregularRegular.variance_product_le
+#print axioms IrregularRegular.expected_weighted_degree
+#print axioms IrregularRegular.weighted_discrepancy_le
+#print axioms IrregularRegular.expected_refinedNorm_le
+#print axioms IrregularRegular.refinedNorm_eq_coordinate_norm
+#print axioms IrregularRegular.binomial_mass_near_mean
+#print axioms IrregularRegular.list_of_discrepancy
+#print axioms IrregularRegular.realize_disjoint_moves
+#print axioms IrregularRegular.exact_from_pool_sizes
+#print axioms IrregularRegular.threshold_convolution_bound
+#print axioms IrregularRegular.orderedFiber_bound
+#print axioms IrregularRegular.edge_atom_bound
+#print axioms IrregularRegular.exact_degree_histogram
+#print axioms IrregularRegular.degree_histogram_within_one
+#print axioms CaoTangWu.exact_degree_histogram
+#print axioms CaoTangWu.degree_histogram_within_one

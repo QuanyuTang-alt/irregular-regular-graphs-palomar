@@ -1,0 +1,18 @@
+Local acceptance on Apple Silicon macOS
+Lean: leanprover/lean4:v4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a)
+Mathlib: 9d581dfff2e41de989072ea63abf3daf69311520
+
+bash verification/check.sh: exit 0
+- IrregularRegular, Challenge, and Solution built.
+- The two proof terms inhabit the exact independent regression types in StatementProbe.lean.
+- Axiom allowlist passed for 50 declarations, including both comparator-facing results.
+- Challenge.lean alone contains two intentional proof holes; Solution does not import it.
+
+Local Lake Comparator (Mac; Linux bubblewrap unavailable): exit 0
+- Comparator built and exported Challenge and Solution itself.
+- It compared the two CaoTangWu declarations and their common dependencies.
+- con-ron accepted 43589 declarations; NanoDa and the default Lean kernel accepted the solution.
+- Final diagnostic: Your solution is okay!
+- This used Comparator's unsandboxed local mode for this known local project. It does not represent a run of the registry or of the Linux isolation workflow.
+
+Source inspection: 51 modular Lean files, no Lean source symlinks, two Mathlib imports in the 52-line standalone Challenge. No original manuscript source is included.

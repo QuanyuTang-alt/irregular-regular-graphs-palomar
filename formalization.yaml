@@ -1,0 +1,52 @@
+version: "v0.4"
+project:
+  name: Irregular subgraph in a regular graph
+  description: >-
+    Exact realization of nearly uniform degree histograms by spanning subgraphs
+    of finite regular graphs, in the range d up to n^(1/12 - epsilon). The
+    additive-one consequence holds without prescribing a target histogram.
+  authors:
+    - Quanyu Tang
+  responsible_maintainers:
+    - Quanyu Tang
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05C07", "05C80"]
+sources:
+  - title: Irregular subgraph in a regular graph
+    authors: [Tianyue Cao, Quanyu Tang, Hehui Wu]
+    id: "arXiv:2607.06465v1"
+    location: https://arxiv.org/abs/2607.06465v1
+    type: preprint
+    relationship: formalizes
+    note: Theorem 2.1 and its additive-one consequence. The Lean proof follows the original threshold and correction argument, using direct finite estimates for the necessary local masses.
+status:
+  scope: Both the exact result and its additive-one consequence in the full stated degree range; not a formalization of every auxiliary estimate or discussion in the paper.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      models: [Doubao]
+      framework: Doubao
+      tool_setup: Lean 4, Lake, and Mathlib on the maintainer's Mac
+  notes: Doubao produced the Lean implementation from the authors' informal proof at the maintainer's request. Time and cost were not tracked.
+fidelity:
+  divergences: No known statement differences. The local estimates replace the cited limit theorems by direct binomial bounds for the parameters used.
+review:
+  status: self-assessed
+  notes: Statement and proof-dependency checks were performed during development. No independent human code review is claimed.
+alignment:
+  namespace: CaoTangWu
+  statements:
+    - source: Theorem 2.1
+      lean: CaoTangWu.exact_degree_histogram
+      module: Solution
+      status: proved
+    - source: Additive-one consequence of Theorem 2.1
+      lean: CaoTangWu.degree_histogram_within_one
+      module: Solution
+      status: proved
+acknowledgements: Lean 4, Mathlib, and the authors of the source paper.
