@@ -79,7 +79,7 @@ public theorem PaperStatement.theorem_2_1 : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ
   refine ⟨max N₁ N₂, ?_⟩
   intro V _ G d hn hd hr hreg
   classical
-  letI := Fintype.ofFinite V
+  let := Fintype.ofFinite V
   simp only [Nat.card_eq_fintype_card] at hn hr ⊢
   have hG : G.IsRegularOfDegree d := fun v => (paper_degree G v).symm.trans (hreg v)
   constructor
