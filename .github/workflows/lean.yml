@@ -21,7 +21,28 @@ jobs:
         with:
           auto-config: "false"
           build: "false"
-          use-mathlib-cache: "true"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+      - name: Fetch only the Mathlib dependencies of this project
+        shell: bash
+        run: |
+          set -eu
+          df -h .
+          modules=$(python3 - <<'PY'
+          import re
+          import subprocess
+          from pathlib import Path
+
+          files = subprocess.check_output(['git', 'ls-files', '-z', '--', '*.lean']).decode().split('\0')
+          imports = re.compile(r'^\s*(?:(?:public|meta)\s+)*import\s+(?:all\s+)?(Mathlib(?:\.[\w]+)+)', re.M)
+          modules = sorted({m for f in files if f for m in imports.findall(Path(f).read_text(encoding='utf-8'))})
+          if not modules:
+              raise SystemExit('No Mathlib imports found')
+          print(' '.join(modules))
+          PY
+          )
+          lake exe cache get $modules
+          df -h .
       - name: Build and audit the formalization
         run: bash verification/check.sh
       - name: Set up the isolated Comparator runner
