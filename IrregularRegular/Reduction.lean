@@ -5,8 +5,9 @@ public import IrregularRegular.ScaleBudget
 public import IrregularRegular.Parity
 import Mathlib.Tactic
 
-/-! The main result reduces to a uniform point probability for signed candidates.
-This is not yet a proof of Theorem 2.1: its local input must be discharged. -/
+/-! This module passes the signed edge-atom estimate to the global supply and
+correction argument. `MainTheorems.lean` discharges its local input using
+`edge_atom_bound` from `EdgeAtom.lean`. -/
 
 public section
 

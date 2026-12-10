@@ -123,7 +123,8 @@ theorem threshold_convolution_normalized (δ K : ℝ) (hδ : 0 < δ) (hK : 0 ≤
     · rw [max_eq_right h] at hb
       rw [convolutionMass_comm]
       have he' : |(k : ℝ)-(m : ℝ)*y-(n : ℝ)*p| ≤ K := by
-        convert he using 2 <;> ring
+        convert he using 2
+        ring
       refine (div_le_div_of_nonneg_right (min_le_left _ _) (sqrt_nonneg _)).trans ?_
       exact (div_le_div_of_nonneg_left hc₁.le (sqrt_pos.2 (by linarith only [binVariance_nonneg m hy0.le hy1.le]))
         (hden m (by omega) y hy0.le hy1.le)).trans (hLarge m n k y p hy0 hy1 hp0.le hp1.le h hb he')

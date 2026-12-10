@@ -2,7 +2,14 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 lake env lean --version
+python3 verification/check-layout.py
 lake build IrregularRegular Challenge Solution
+packages="$(python3 -c 'import json; print("\n".join(p["name"] for p in json.load(open("lake-manifest.json"))["packages"]))')"
+allowed=("$(lean --print-libdir)")
+while IFS= read -r package; do
+  allowed+=(".lake/packages/$package")
+done <<< "$packages"
+lake env lean --run verification/ImportAudit.lean "${allowed[@]}"
 lake env lean verification/StatementProbe.lean
 audit="$(lake env lean verification/Audit.lean)"
 printf '%s\n' "$audit"

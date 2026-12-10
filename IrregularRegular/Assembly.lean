@@ -67,8 +67,8 @@ noncomputable def supplyMean {V : Type*} [Fintype V] [DecidableEq V]
   ∑ e ∈ G.edgeFinset, (labelMeasure V).real (edgeCandidateEvent G r.a r.b r.delete e)
 
 /-- If the mean of each supply pool is at least `m`, the explicit probability
-budget and numerical separation yield the desired spanning graph. This is a
-reduction to the remaining quantitative local estimate, not Theorem 2.1. -/
+budget and numerical separation yield the desired spanning graph. `Reduction.lean`
+obtains the mean lower bound by summing the single-edge bounds. -/
 theorem exact_from_supplyMean {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] {d : ℕ} (hd : 2 ≤ d) (hG : G.IsRegularOfDegree d)
     (q : Fin (d+1) → ℕ) (hq : Admissible d (Fintype.card V) q)

@@ -52,7 +52,7 @@ theorem degree_histogram_within_one (ε : ℝ) (hε : 0 < ε) : ∃ N : ℕ,
     refine ⟨H,hDec,hHG,fun i => ?_⟩
     rw [hcount i]
     exact hq.2.2 i
-  · haveI : IsEmpty V := not_nonempty_iff.mp hv
+  · have : IsEmpty V := not_nonempty_iff.mp hv
     refine ⟨G,inferInstance,le_rfl,fun i => ?_⟩
     simp [degreeCount]
 

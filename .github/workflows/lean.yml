@@ -17,6 +17,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Validate formalization metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/formalization-metadata"
+          "$RUNNER_TEMP/formalization-metadata/bin/pip" --disable-pip-version-check install 'check-jsonschema==0.40.0'
+          "$RUNNER_TEMP/formalization-metadata/bin/check-jsonschema" \
+            --schemafile https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/formalization.schema.json \
+            formalization.yaml
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
         with:
           auto-config: "false"

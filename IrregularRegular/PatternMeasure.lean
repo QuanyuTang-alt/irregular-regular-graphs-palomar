@@ -18,7 +18,7 @@ theorem uniform_threshold_middle {x y : ℝ} (hx : 0 ≤ x) (hy : y ≤ 1) :
     uniformUnit {z | x+z < 1 ∧ 1 ≤ y+z} = ENNReal.ofReal (y-x) := by
   have he : {z : ℝ | x+z < 1 ∧ 1 ≤ y+z} = Set.Ico (1-y) (1-x) := by
     ext z
-    simp only [Set.mem_setOf_eq, Set.mem_Ico]
+    simp only [Set.mem_ofPred_eq, Set.mem_Ico]
     constructor <;> rintro ⟨h₁,h₂⟩ <;> constructor <;> linarith
   have hs : Set.Ico (1-y) (1-x) ⊆ Set.Icc 0 1 := by
     intro z hz
@@ -33,12 +33,12 @@ theorem label_cylinder {V : Type*} [Fintype V] (S : Finset V) (A : V → Set ℝ
   let C (v : V) := if v ∈ S then A v else Set.univ
   have he : {z : V → ℝ | ∀ v ∈ S, z v ∈ A v} = Set.pi Set.univ C := by
     ext z
-    simp only [Set.mem_setOf_eq, Set.mem_pi, Set.mem_univ, true_implies]
+    simp only [Set.mem_ofPred_eq, Set.mem_pi, Set.mem_univ, true_implies]
     apply forall_congr'
     intro v
     by_cases hv : v ∈ S <;> simp [C,hv]
   rw [he,labelMeasure,Measure.pi_pi]
-  simp only [C, apply_ite, measure_univ, prod_ite_mem, univ_inter, prod_const_one, mul_one]
+  simp only [C, apply_ite, measure_univ, prod_ite_mem, univ_inter]
 
 /-- Two distinct threshold outcomes on disjoint intervals give a binomial
 coefficient times the common mass of an individual pattern. -/
